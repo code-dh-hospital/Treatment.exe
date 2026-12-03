@@ -1,5 +1,14 @@
 
 
+## [v.4.26.1203.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612030-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612030-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612030-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Bổ sung truyền `strMayhct`, `strTenyhct` từ `FrmXuatVien` sang `FrmHenTaiKham` và truyền Para `maicd`, `maicdp`, `kqcdoan`, `kqcdoanp`, `mayhct`, `tenyhct` khi in Phiếu hẹn khám lại (`treat_hentk`); bổ sung đầy đủ Para `maicd`, `maicdp`, `kqcdoan`, `kqcdoanp`, `mayhct`, `tenyhct` (và `p*` cho `ChiDinhTT32`) vào các luồng in Phiếu chỉ định CLS trên `FrmCanLamSang` và khai báo trong `XtraReports`.
+- 🐛: Không có.
+- ☑: [YEUCAU#1077](https://i.dh-his.com/hdhiswork/YEUCAU/issues/1077) | [Phân tích #466](https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/issues/466)
+- 📗: [Mo-ta-yeucau-1077-bo-sung-para-yhct-icd10-phieu-hen-cls.md](../../Mo-ta-he-thong/PHIEU-CHIDINH-KETQUA-CLS/Mo-ta-yeucau-1077-bo-sung-para-yhct-icd10-phieu-hen-cls.md)
+- 📕: Hình ảnh kiểm chứng:
+  ![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1077/debug-image-treatment-frmcanlamsang-phieuchidinhcls-yhct.jpg)
+  ![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1077/debug-image-treatment-frmhentaikham-phieuhen-yhct.jpg)
+
 ## [v.4.26.1202.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612020-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612020-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612020-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Hiển thị nút dropdown `Xem lại chữ ký` kèm tên người ký trên `FrmKhamBenhNoiTru` (`ButtonStyle.DropDownButton` + `XtraRPT.Xtra.ViewSignature`).
 - 🐛: Khắc phục lỗi mất nút xổ xuống `Xem lại chữ ký` trên nút `Bệnh nhân ký` ở `Treatment`.
