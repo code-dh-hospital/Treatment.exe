@@ -1,5 +1,14 @@
 
 
+## [v.4.26.1204.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612042-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612042-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612042-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [Tổng hợp DLL: DH.PublicCLS] Cập nhật `Treatment.exe` với bản sửa sau review của `DH.PublicCLS` (YEUCAU #1081): fail-closed khi lỗi truy vấn số dư tạm ứng nội trú, đồng bộ `maba`/`bant`, hoàn thiện công thức `congno`/`ttcon`/`thanhtienmg`, sửa CV 2384 và bổ sung `TAMPHUC_MODERN`/`VNHI_MODERN`.
+- 🐛: Đóng gói lại `Treatment.exe` để nhận các bản sửa lỗi review C1–C4, H1/H4, M1–M3 từ `DH.PublicCLS`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1081
+- 📗: Không thay đổi schema CSDL. Mô tả: [Mo-ta-yeucau-1081-pacs-gui-sau-thu-vien-phi.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/DH-PACS/Mo-ta-yeucau-1081-pacs-gui-sau-thu-vien-phi.md)
+- 📕: An toàn tuyệt đối khi bật kiểm tra tạm ứng tổng chi phí nội trú (`AfterPaymentApplyInpatient = true`).
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1081/debug-image-frmcanlamsang-canhbao-guitay-chuathu.png)
+🎬 **Video kiểm thử E2E trên phân hệ thật (9/9 trường hợp · 02:00 · 1600×900 HD):** [debug-video-yeucau-1081-pacs-afterpayment-e2e-live.mp4](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1081/debug-video-yeucau-1081-pacs-afterpayment-e2e-live.mp4)
+
 ## [v.4.26.1204.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612041-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612041-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612041-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Cập nhật `Forms/FrmCanLamSang.cs`: hiển thị menu PACS khi `IsModernPacsEnabled()`, đổi nhãn động `Gửi PACS` / `Gửi lại PACS`, và bổ sung cảnh báo xác nhận `XMsgBox` HTML (`ConfirmManualSendUnpaidWithUi`) khi gửi tay dịch vụ chưa thu / thiếu tạm ứng theo tổng chi phí ở chế độ `AfterPayment`.
 - 🐛: Khắc phục lỗi ẩn menu PACS khi chuyển sang `AfterPayment`.
