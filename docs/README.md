@@ -1,5 +1,12 @@
 
 
+## [v.4.26.1204.4]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612044-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612044-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612044-NasDHSolutions.json)</sup></sup></sub>
+- ✨: QĐ 3556 Phần 2: tích hợp chọn thuật ngữ lâm sàng (`UCDienBienThuatNguLS.ChonThuatNguDialog`) trên `txtDienBien` và mở form `Thông tin SKSS/BMTE (QĐ 3556)` (`DH.ThongTinKSK.FORMS.FrmThongTinSKSS`) trong menu `btnTomtatBA` tại `FrmKhamBenhNoiTru`.
+- 🐛: Không.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/167
+- 📗: Đọc danh mục `current.dm_thuatngu_ls*` và đọc/ghi `current.skss_bmte`. Mô tả: [Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD3556/Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md)
+- 📕: Nội trú -> Khám bệnh nội trú -> nút `...` trên ô Diễn biến (chọn thuật ngữ LS) & menu Tóm tắt bệnh án -> Thông tin SKSS/BMTE (QĐ 3556).
+
 ## [v.4.26.1204.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612043-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612043-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612043-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [Tổng hợp DLL: DH.PublicCLS] Đóng gói lại `Treatment.exe` với hotfix N1–N3 của `DH.PublicCLS` (YEUCAU #1081): chuẩn hóa tách hóa đơn theo `hdthudichvu = 1/2/3/4` + `dichvu`, sửa tên cột ngày fallback chẩn đoán `ngaygio`/`ngaykcb`, và loại bỏ wildcard `_` khi so khớp `soctvpcl`.
 - 🐛: Đảm bảo phân hệ Nội trú đồng bộ bản `DH.PublicCLS` mới nhất sau tái kiểm toán.
