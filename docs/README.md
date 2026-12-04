@@ -1,5 +1,14 @@
 
 
+## [v.4.26.1204.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612043-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612043-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612043-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [Tổng hợp DLL: DH.PublicCLS] Đóng gói lại `Treatment.exe` với hotfix N1–N3 của `DH.PublicCLS` (YEUCAU #1081): chuẩn hóa tách hóa đơn theo `hdthudichvu = 1/2/3/4` + `dichvu`, sửa tên cột ngày fallback chẩn đoán `ngaygio`/`ngaykcb`, và loại bỏ wildcard `_` khi so khớp `soctvpcl`.
+- 🐛: Đảm bảo phân hệ Nội trú đồng bộ bản `DH.PublicCLS` mới nhất sau tái kiểm toán.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1081
+- 📗: Không thay đổi DDL. Mô tả: [Mo-ta-yeucau-1081-pacs-gui-sau-thu-vien-phi.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/DH-PACS/Mo-ta-yeucau-1081-pacs-gui-sau-thu-vien-phi.md)
+- 📕: Không thay đổi thao tác người dùng tại khoa điều trị nội trú.
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1081/debug-image-frmcanlamsang-canhbao-guitay-chuathu.png)
+🎬 **Video kiểm thử E2E trên phân hệ thật (9/9 trường hợp · 02:00 · 1600×900 HD):** [debug-video-yeucau-1081-pacs-afterpayment-e2e-live.mp4](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1081/debug-video-yeucau-1081-pacs-afterpayment-e2e-live.mp4)
+
 ## [v.4.26.1204.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612042-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612042-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612042-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [Tổng hợp DLL: DH.PublicCLS] Cập nhật `Treatment.exe` với bản sửa sau review của `DH.PublicCLS` (YEUCAU #1081): fail-closed khi lỗi truy vấn số dư tạm ứng nội trú, đồng bộ `maba`/`bant`, hoàn thiện công thức `congno`/`ttcon`/`thanhtienmg`, sửa CV 2384 và bổ sung `TAMPHUC_MODERN`/`VNHI_MODERN`.
 - 🐛: Đóng gói lại `Treatment.exe` để nhận các bản sửa lỗi review C1–C4, H1/H4, M1–M3 từ `DH.PublicCLS`.
