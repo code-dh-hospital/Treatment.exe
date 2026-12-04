@@ -1,5 +1,15 @@
 
 
+## [v.4.26.1204.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612045-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612045-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612045-NasDHSolutions.json)</sup></sup></sub>
+- ✨: QĐ 3556 Phần 2: bổ sung ảnh minh chứng kiểm thử thực tế trên `Treatment.exe` cho tích hợp thuật ngữ lâm sàng (`UCDienBienThuatNguLS.ChonThuatNguDialog`), mở form `Thông tin SKSS/BMTE (QĐ 3556)` (`FrmThongTinSKSS`) trên `FrmKhamBenhNoiTru` và tổng kết kết thúc điều trị trừ phần vượt trần 6 TLCS (`TKChiPhiDieuTriAdapter.getTongCP`).
+- 🐛: Không.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/167
+- 📗: Đọc danh mục `current.dm_thuatngu_ls*`, đọc/ghi `current.skss_bmte` và đối soát trần 6 TLCS khi ra viện. Mô tả: [Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD3556/Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md)
+- 📕: Nội trú -> Khám bệnh nội trú -> nút `...` trên ô Diễn biến (chọn thuật ngữ LS), menu Tóm tắt bệnh án -> Thông tin SKSS/BMTE (QĐ 3556) và Xuất viện / Kết thúc điều trị.
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-treatment-frmkhambenhnoitru-thongtinskss.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-treatment-frmkhambenhnoitru-ucdienbienthuatnguls.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-treatment-frmxuatvien-ketthucdieutri.jpg)
+
 ## [v.4.26.1204.4]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612044-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612044-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612044-NasDHSolutions.json)</sup></sup></sub>
 - ✨: QĐ 3556 Phần 2: tích hợp chọn thuật ngữ lâm sàng (`UCDienBienThuatNguLS.ChonThuatNguDialog`) trên `txtDienBien` và mở form `Thông tin SKSS/BMTE (QĐ 3556)` (`DH.ThongTinKSK.FORMS.FrmThongTinSKSS`) trong menu `btnTomtatBA` tại `FrmKhamBenhNoiTru`.
 - 🐛: Không.
