@@ -1,5 +1,12 @@
 
 
+## [v.4.26.1206.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612060-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612060-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612060-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Bổ sung truyền `taikhamngaykhi`, `bacsi_manv`, `songayuong`, `taikham`, `congkhoan`, `tenkhoa`, `mabvdk`, `cmndqh` vào `Thongtintoathuoc` (TT55) trong `FrmRaToa` (3 nhánh khởi tạo TT55) và `FrmNoiTruPhieuLinh` (in hàng loạt toa thuốc thang TT55).
+- 🐛: Không phát sinh.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1087
+- 📗: Không thay đổi cấu trúc CSDL. Mô tả chi tiết: [Mo-ta-yeucau-1087-bo-sung-taikhamngaykhi-toa-yhct-thuoc-thang.md](../../Mo-ta-he-thong/KHAMBENH/Mo-ta-yeucau-1087-bo-sung-taikhamngaykhi-toa-yhct-thuoc-thang.md)
+- 📕: Điều trị nội trú -> Ra toa (`FrmRaToa`) / Phiếu lĩnh (`FrmNoiTruPhieuLinh`) -> Xem/In toa thuốc YHCT & thuốc thang TT55.
+
 ## [v.4.26.1204.7]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612047-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612047-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612047-NasDHSolutions.json)</sup></sup></sub>
 - ✨: N/A (Đồng bộ thư viện `DH.XML4750` cho Giấy cam kết chấp thuận PT-TT-GMHS nội trú)
 - 🐛: Đồng bộ bản sửa lỗi `DH.XML4750` (`xfrmGiayChapThuan_PhauThuat`): đọc đúng cột `taibien_phauthuat` cho `chkTB0..chkTB5` (không bị tự động check theo Phương pháp gây mê hoặc mất lựa chọn khi lưu) và chỉnh `Anchor = Top`, `TabIndex = 1` cho nút `In` để 3 nút `Cập nhật` – `In` – `Đóng` căn giữa thẳng hàng.
