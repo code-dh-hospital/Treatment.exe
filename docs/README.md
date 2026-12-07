@@ -1,5 +1,22 @@
 
 
+## [v.4.26.1207.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612070-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612070-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612070-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Phát hành đồng bộ `Treatment.exe` cùng các bản vá QĐ 3556/4750 và SKSS (`DH.ThongTinKSK`, `OTH.Adapter`, `OTH.Entity`, `DH.PublicCLS`).
+- 🐛: Khắc phục lỗi lưu mặc định `PHUONG_PHAP_PHA_THAI = "1"` trên `FrmThongTinSKSS` cho hồ sơ không phải phá thai (gây đổ nhầm `MA_DINH_CHI_THAI = "1"` trong XML7/XML11) và áp dụng `V_QD3556_DIEN_BIEN_LS = TheoThuatNgu` cho `DIEN_BIEN_LS` nội trú.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/167#issuecomment-57096 (hdhiswork/TOLAPTRINH#167)
+- 📗: Không phát sinh bảng/cột mới. Mô tả: [Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD3556/Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md)
+- 📕: Nội trú -> Khám bệnh nội trú -> Thông tin SKSS/BMTE (`FrmThongTinSKSS`) & chọn thuật ngữ lâm sàng (`UCDienBienThuatNguLS`) sử dụng đồng bộ DLL mới nhất.
+- ✨: [OTH, OTH.XForms, DH.BaoCao] Cô lập chữ ký điện tử bệnh nhân giữa các lần in bảng kê trên `BKChiPhiKCB6556` và khôi phục nút `Print` / `PrintDirect` trên màn hình xem trước Bảng kê QĐ 697 (`xfrmTongKetCP_697`) trong khi giữ khóa nút `Print` trên màn hình review bệnh nhân ký.
+- 🐛: Sửa lỗi in bảng kê bệnh nhân sau không có chữ ký bị dính chữ ký của bệnh nhân trước (`Prescription`, `Treatment`, `Printer`) và lỗi `Treatment` mất nút In trên cửa sổ xem trước Bảng kê 697 sau khi mở review ký.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1026
+- 📗: Không thay đổi cấu trúc CSDL. [Mo-ta-yeucau-1026-ten-nguoi-ky-chu-ky-benh-nhan.md](../../Mo-ta-he-thong/SO-HOA/Mo-ta-yeucau-1026-ten-nguoi-ky-chu-ky-benh-nhan.md)
+- 📕: ![Kiểm chứng Bảng kê QĐ 697 tại Treatment mở khóa lại nút Print và Quick Print](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1026/debug-image-dhbaocao-tongket697-mokhoanutin.jpg)
+- ✨: QĐ 3556 Phần 2: tích hợp chọn thuật ngữ lâm sàng (`UCDienBienThuatNguLS.ChonThuatNguDialog`) trên `txtDienBien` và mở form `Thông tin SKSS/BMTE (QĐ 3556)` (`DH.ThongTinKSK.FORMS.FrmThongTinSKSS`) trong menu `btnTomtatBA` tại `FrmKhamBenhNoiTru`.
+- 🐛: Không.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/167
+- 📗: Đọc danh mục `current.dm_thuatngu_ls*` và đọc/ghi `current.skss_bmte`. Mô tả: [Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD3556/Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md)
+- 📕: Nội trú -> Khám bệnh nội trú -> nút `...` trên ô Diễn biến (chọn thuật ngữ LS) & menu Tóm tắt bệnh án -> Thông tin SKSS/BMTE (QĐ 3556).
+
 ## [v.4.26.1206.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612060-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612060-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612060-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Bổ sung truyền `taikhamngaykhi`, `bacsi_manv`, `songayuong`, `taikham`, `congkhoan`, `tenkhoa`, `mabvdk`, `cmndqh` vào `Thongtintoathuoc` (TT55) trong `FrmRaToa` (3 nhánh khởi tạo TT55) và `FrmNoiTruPhieuLinh` (in hàng loạt toa thuốc thang TT55).
 - 🐛: Không phát sinh.
