@@ -1,5 +1,21 @@
 
 
+## [v.4.26.1212.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612121-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612121-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612121-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Sử dụng `OTH.Common.UuidV7Helper.HasOnlyKho06(dtData)` tại `FrmRaToa` và `FrmToaNgoaiTru` để cấp hậu tố `"-T"` cho `madonthuoc` khi toàn bộ thuốc kê đều thuộc kho `'06'` (thuốc thang), ngược lại giữ `"-C"`.
+- 🐛: Khắc phục việc gán cứng hậu tố `"C"` khi tạo mới đơn thuốc thang ở phân hệ Điều trị (`Treatment`), đồng bộ hiển thị `-T` trên mẫu TT55 từ `HospitalToaThuoc`.
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1112 | https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/issues/439
+- 📗: [Tổng hợp DLL liên quan Đợt 1] `OTH.Common` (`HasOnlyKho06`, `ReplacePrescriptionSuffix`), `HospitalToaThuoc` (`PrintTT55Core`); không thay đổi DDL/DML CSDL. Tài liệu: [Mo-ta-loi-1112-dot1-ma-don-thuoc-thang-TT55.md](../../Mo-ta-he-thong/DON-THUOC-QUOC-GIA/Mo-ta-loi-1112-dot1-ma-don-thuoc-thang-TT55.md)
+- 📕: Treatment -> Ra toa (`FrmRaToa`) & Toa ra viện (`FrmToaNgoaiTru`) -> Kê và Lưu toa thuốc kho `'06'`.
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1112/debug-image-dot1-hospitaltoathuoc-xrpt-tt55-madonthuoc-t.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1112/debug-image-dot1-prescription-frmratoa-madonthuoc-t.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1112/debug-image-dot1-prescription-fullflow-main.png)
+- ✨: Bổ sung mục `iSytHcmKdl` (*Kho dữ liệu SYT TP.HCM (GCS/GBT)*) vào nhóm `Tiện ích` trên `Treatment/FrmMain` mở `XFrmSytHcmKdlManager` theo kỳ làm việc hiện tại.
+- 🐛: Không (tính năng mới).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1099 | https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/issues/527
+- 📗: Không thay đổi CSDL riêng của `Treatment` (dùng chung `current.uuid_state`). Thực hiện theo mô tả [Mo-ta-yeucau-1099-lien-thong-gcs-gbt-kho-du-lieu-syt-hcm.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/KHO-DU-LIEU-SYT-HCM/Mo-ta-yeucau-1099-lien-thong-gcs-gbt-kho-du-lieu-syt-hcm.md).
+- 📕: Tích hợp mở màn hình quản lý đồng bộ SYT TP.HCM và nút gửi trực tiếp từ `DH.ThongTinKSK` (`FrmGiayChungSinh`, `FrmGiayBaoTu`).
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1099/debug-image-treatment-frmgiaychungsinh-nut-guisythcm.jpg)
+
 ## [v.4.26.1212.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612120-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612120-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612120-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [Đợt 2C DHS-EMR] Chặn thêm/sửa/xóa chỉ định CLS, toa thuốc/vật tư và sửa/xóa diễn biến nội trú khi tờ điều trị đã ký số BAĐT theo tham số `badt.chansuaxoa_dakiso` (mặc định `'0'`, dùng 100% `XMsgBox.Warn`, tự mở khóa khi Hủy ký số và không chặn nhầm diễn biến mới/chưa ký) — chi tiết tại [Mô tả hệ thống Đợt 2C (YEUCAU#1092)](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/EMR/Mo-ta-emr-dot-2c-chan-sua-xoa-dien-bien-da-ky-so-1092.md)
 - ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1092
