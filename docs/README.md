@@ -1,5 +1,13 @@
 
 
+## [v.4.26.1212.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612122-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612122-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612122-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [Treatment, DH.ThongTinKSK, OTH.XForms.v.1.0, OTH.Adapter] Bổ sung mục Tiện ích `Kho dữ liệu SYT TP.HCM (GCS/GBT)` trên `Treatment/FrmMain` mở `XFrmSytHcmKdlManager` và đồng bộ nút `[Gửi SYT HCM]` trên thanh `cbButton` của `FrmGiayChungSinh`, `FrmGiayBaoTu`.
+- 🐛: Không (tính năng mới).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1099
+- 📗: Sử dụng chung bảng `current.uuid_state` (tiền tố `syncsythcm`). Mô tả: [Mo-ta-yeucau-1099-lien-thong-gcs-gbt-kho-du-lieu-syt-hcm.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/KHO-DU-LIEU-SYT-HCM/Mo-ta-yeucau-1099-lien-thong-gcs-gbt-kho-du-lieu-syt-hcm.md).
+- 📕: Điều trị -> Tiện ích -> Kho dữ liệu SYT TP.HCM (GCS/GBT) và FrmGiayChungSinh/FrmGiayBaoTu.
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1099/debug-image-treatment-frmgiaychungsinh-nut-guisythcm.jpg)
+
 ## [v.4.26.1212.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612121-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612121-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612121-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Sử dụng `OTH.Common.UuidV7Helper.HasOnlyKho06(dtData)` tại `FrmRaToa` và `FrmToaNgoaiTru` để cấp hậu tố `"-T"` cho `madonthuoc` khi toàn bộ thuốc kê đều thuộc kho `'06'` (thuốc thang), ngược lại giữ `"-C"`.
 - 🐛: Khắc phục việc gán cứng hậu tố `"C"` khi tạo mới đơn thuốc thang ở phân hệ Điều trị (`Treatment`), đồng bộ hiển thị `-T` trên mẫu TT55 từ `HospitalToaThuoc`.
