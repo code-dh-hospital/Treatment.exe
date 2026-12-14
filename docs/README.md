@@ -1,5 +1,16 @@
 
 
+## [v.4.26.1214.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612141-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612141-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612141-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Chuẩn hóa chuỗi ngày in `strNgayIn` truyền vào parameter `ngaythang` / `NgayThang` trên `FrmHenTaiKham` theo định dạng `"Ngày dd tháng MM năm yyyy"`.
+- 🐛: Bỏ đoạn dấu chấm tự điền `"........., "` phía trước ngày tháng khi in Phiếu hẹn khám lại (`treat_hentk` trong `InKySo` và các mẫu Crystal Reports trong `ButtonClick` -> `btnInan`) trên phân hệ `Treatment`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1077
+- 📗: Không phát sinh thay đổi cấu trúc bảng hoặc tham số hệ thống (Zero-DDL / Zero-DML).
+- 📕: Vào `Treatment` -> Xuất viện (`FrmXuatVien`) -> Hẹn tái khám (`FrmHenTaiKham`) -> nhấn **In** (`treat_hentk`) kiểm tra parameter `ngaythang` hiển thị `"Ngày dd tháng MM năm yyyy"` không còn dấu chấm thừa.
+- Thực hiện theo mô tả [BỔ SUNG THAM SỐ CHẨN ĐOÁN YHCT, ICD-10 VÀ CHUẨN HÓA THAM SỐ NGÀY THÁNG TRÊN PHIẾU HẸN KHÁM LẠI & PHIẾU CHỈ ĐỊNH CLS](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/PHIEU-CHIDINH-KETQUA-CLS/Mo-ta-yeucau-1077-bo-sung-para-yhct-icd10-phieu-hen-cls.md)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1077/debug-image-treatment-frmhentaikham-phieuhen-ngaythang.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1077/debug-image-treatment-frmhentaikham-direct-form.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1077/debug-image-treatment-frmmain-fullflow.png)
+
 ## [v.4.26.1214.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612140-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612140-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612140-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [OTH.XForms] Đồng bộ phát hành nút **Đóng** nổi bật (+ phím tắt **ESC**) ngay bên phải cụm `Thao tác ký số` trên màn hình `[Xác nhận ký số]` (`XFrmPdfSignVerification`) khi xem/ký số hồ sơ và biểu mẫu điều trị nội trú trên phân hệ `Treatment`.
 - 🐛: [OTH.XForms] Bảo đảm nhấn `ESC` khi thanh tìm kiếm `Find` của `PdfViewer` đang mở chỉ đóng thanh tìm kiếm trước, nhấn `ESC` lần kế tiếp mới đóng màn hình `[Xác nhận ký số]`.
