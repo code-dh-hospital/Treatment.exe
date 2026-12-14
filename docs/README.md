@@ -1,5 +1,11 @@
 
 
+## [v.4.26.1214.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612142-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612142-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612142-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Bổ sung DHEmrContext (GIAY_RAVIEN, BA_NOI_TRU, IsHoSoEmr=1) cho Giấy ra viện nội trú tại FrmXuatVien.cs và đồng bộ gói thư viện lõi EMR/SOHOA (#1108, #1109, #1110)
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1108
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1109
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1110
+
 ## [v.4.26.1214.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612141-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612141-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612141-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Chuẩn hóa chuỗi ngày in `strNgayIn` truyền vào parameter `ngaythang` / `NgayThang` trên `FrmHenTaiKham` theo định dạng `"Ngày dd tháng MM năm yyyy"`.
 - 🐛: Bỏ đoạn dấu chấm tự điền `"........., "` phía trước ngày tháng khi in Phiếu hẹn khám lại (`treat_hentk` trong `InKySo` và các mẫu Crystal Reports trong `ButtonClick` -> `btnInan`) trên phân hệ `Treatment`.
