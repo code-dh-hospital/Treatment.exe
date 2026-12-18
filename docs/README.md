@@ -1,5 +1,18 @@
 
 
+## [v.4.26.1218.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612185-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612185-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612185-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Nối `FrmTruyenDich.InPhieuTruyenDichTT32` qua `ShowPdfSignVerificationForm` + `DHEmrContext` (`EnumMauBieuMauEMR.PHIEU_TRUYEN_DICH = 52`) khi có `cks.url`; chuẩn hóa bộ `.repx` có `<<SIGN>>` cho Truyền dịch, Cam kết PTTT, Chức năng sống, Hội chẩn.
+- 🐛: Khắc phục việc `FrmTruyenDich` mở `callXtraViewer` cũ chưa tích hợp ký số Viettel MySign / DH-EMR.
+- ☑: [TOLAPTRINH#216](https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/216)
+- 📗: Tiền đề CSDL trên DB cũ chưa chạy `UpdateStruc`: `ALTER TABLE current.truyendichct ADD COLUMN IF NOT EXISTS sltruyen numeric DEFAULT 0, ADD COLUMN IF NOT EXISTS lieuluongtruyen varchar(255);`.
+- 📕: Tài liệu đặc tả: [Mo-ta-emr-paper-va-5-mau-ho-so-cam-ket-216.md](../../Mo-ta-he-thong/EMR/Mo-ta-emr-paper-va-5-mau-ho-so-cam-ket-216.md)
+![E2E Treatment Cam kết PT, CN sống & Truyền dịch](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-216/202612181332-449_e2e-216-treatment-camket-cns-truyendich.png)
+---
+- ✨: Nối luồng ký số DH-EMR khi có `cks.url` cho `btnInan` trên `FrmTinhHinhPhauThuat`, `TryInVaKySoToDieuTriEmr` trên `FrmQTDieuTri` (`PHIEU_DIEUTRI`, dùng `DefaultView.ToTable()` + `TryParseDecimalSafe`), và `PrintPhieuCongKhaiThuocDessign` trong `clsPrint.cs` (`PHIEU_CONG_KHAI_THUOC`).
+- ☑: [TOLAPTRINH#215](https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/215)
+- 📕: Tài liệu đặc tả: [Mo-ta-ky-so-emr-phieu-dieu-tri-loi-215.md](../../Mo-ta-he-thong/DH-EMR/Mo-ta-ky-so-emr-phieu-dieu-tri-loi-215.md)
+![E2E Nội trú (TC-03, TC-06, TC-07)](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-215/202612181233-427_debug-image-treatment-phieudieutriloi-ravien-chuyenkhoa-chamsoc-v3.png)
+
 ## [v.4.26.1218.4]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612184-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612184-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612184-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Nối luồng ký số DH-EMR khi có `cks.url` cho `btnInan` trên `FrmTinhHinhPhauThuat`, `TryInVaKySoToDieuTriEmr` trên `FrmQTDieuTri` (`PHIEU_DIEUTRI`, dùng `DefaultView.ToTable()` + `TryParseDecimalSafe`), và `PrintPhieuCongKhaiThuocDessign` trong `clsPrint.cs` (`PHIEU_CONG_KHAI_THUOC`).
 - ☑: [TOLAPTRINH#215](https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/215)
