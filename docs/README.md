@@ -1,5 +1,24 @@
 
 
+## [v.4.26.1221.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612210-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612210-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612210-NasDHSolutions.json)</sup></sup></sub>
+﻿- ✨: In rút gọn lấy phạm vi chứng từ đang xem trên `FrmNoiTruPhieuLinh` và `FrmNoiTruPhieuTra`.
+- 🐛: Hiển thị đủ thuốc thang và chế phẩm YHCT. Tránh ghép nhầm bệnh nhân khi trùng số phiếu giữa khoa, kỳ kế toán hoặc loại xuất nhập.
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1145
+- ☑: https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/pulls/726
+- 📗: Dùng truy vấn có tham số từ `Treatment.DataAccess` với hai cột hiện hành của báo cáo Crystal. Thay đổi theo phương án Zero-DDL.
+- 📕: Vào Tổng hợp toa nội trú → Đã in → Tổng hợp phiếu lĩnh hoặc trả → chọn phiếu → In rút gọn. Ảnh E2E đã loại bỏ thông tin định danh bệnh nhân.
+  - [Phiếu 000181 trước sửa: trống thuốc thang và thiếu chế phẩm YHCT](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1145/202612201922-debug-image-treatment-phieulinh-000181-truoc.png)
+  - [Phiếu 000181 sau sửa: đủ 12 vị và ba thuốc trên TW1W00–02](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1145/202612201922-debug-image-treatment-phieulinh-000181-sau.png)
+  - [Phiếu 000181 sau sửa: đủ ba thuốc trên hai dòng TW341](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1145/202612201922-debug-image-treatment-phieulinh-000181-sau-tw341.png)
+  - [Phiếu 000227: thuốc kho 01 (Leolen Forte, Seacaminfort) và 07 (Tễ quy tỳ, Bổ khí thông huyết)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1145/202612201922-debug-image-treatment-phieutra-000227-kho07.png)
+  - [Phiếu 000196: dòng FL01 hiển thị FLEXSA 1500 (1), Vật tư trống](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1145/202612201922-debug-image-treatment-phieulinh-000196-fl01.png)
+  - [Phiếu 000126: toàn phiếu kho 01, Vật tư trống](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1145/202612201922-debug-image-treatment-phieulinh-000126-kho01.png)
+  - [Phiếu 000059: chỉ hai dòng của phiếu lĩnh khoa 16.3](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1145/202612201922-debug-image-treatment-phieulinh-000059-va-cham.png)
+  - [Phiếu 000075: số lượng thập phân 0.500 hiển thị 0.5](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1145/202612201922-debug-image-treatment-phieulinh-000075-thap-phan.png)
+  - [Phiếu trống: bấm In rút gọn, không mở báo cáo](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1145/202612201922-debug-image-treatment-phieulinh-phieu-rong.png)
+  - [Phiếu 000181: nút In thông thường mở báo cáo tổng hợp](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1145/202612201922-debug-image-treatment-phieulinh-000181-in-thuong.png)
+  - [Ảnh ghép đối chiếu trước và sau phiếu 000181](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1145/202612201922-718_debug-image-treatment-phieulinh-000181-truoc-sau.png)
+
 ## [v.4.26.1218.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612185-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612185-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612185-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Nối `FrmTruyenDich.InPhieuTruyenDichTT32` qua `ShowPdfSignVerificationForm` + `DHEmrContext` (`EnumMauBieuMauEMR.PHIEU_TRUYEN_DICH = 52`) khi có `cks.url`; chuẩn hóa bộ `.repx` có `<<SIGN>>` cho Truyền dịch, Cam kết PTTT, Chức năng sống, Hội chẩn.
 - 🐛: Khắc phục việc `FrmTruyenDich` mở `callXtraViewer` cũ chưa tích hợp ký số Viettel MySign / DH-EMR.
