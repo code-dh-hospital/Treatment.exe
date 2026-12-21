@@ -1,5 +1,16 @@
 
 
+## [v.4.26.1221.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612211-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612211-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612211-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Tích hợp `XtraRPT.v.3.26.1221.0` hỗ trợ ký song song đồng cấp theo số thứ tự tường minh (`<<SIGN:N:[manv]>>`, ví dụ `<<SIGN:1:[manv]>>` cho nhóm thành viên Biên bản hội chẩn) trên hệ thống Nội trú (`Treatment.exe`).
+- 🐛: Không phát sinh lỗi mới; giữ nguyên 100% tương thích ngược đánh số tuần tự `1..N` cho mẫu cũ không khai báo `:N:` (`PR #674`) và luồng CLS có `bsChiDinh`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/218 (Báo cáo phân tích B1: https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/issues/730)
+- 📗: Không thay đổi cấu trúc CSDL (Zero-DDL). Đặc tả hệ thống: https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/EMR/Mo-ta-tolaptrinh-218-ky-song-song-dong-cap-bbhc-xtrarpt.md
+- 📕: Khi in/trình ký Biên bản hội chẩn (hoặc biểu mẫu có khai báo marker ký số tường minh dạng `<<SIGN:1:[manv]>>`), các thành viên cùng cấp `thu_tu` (ví dụ Chủ tọa, Thư ký, Thành viên cùng `thu_tu = 1`) có thể ký song song không cần chờ nhau theo thứ tự vị trí; các cấp tiếp theo (`thu_tu = 2, 3...`) tự động mở khóa sau khi toàn bộ thành viên cấp trước đã ký xong.
+  - Ảnh minh chứng E2E Phần 1 (Hồi quy mẫu cũ TC1 vs Ký song song đồng cấp TC2, 0% PII):
+    ![TOLAPTRINH#218 E2E Phần 1: Hồi quy mẫu cũ (TC1) vs Ký song song đồng cấp (TC2)](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-218/202612210649-470_comp1_tc1_legacy_vs_tc2_parallel.png)
+  - Ảnh minh chứng E2E Phần 2 (Smart Reprint khi ký dở TC4 & Hoàn tất đa cấp TC3, 0% PII):
+    ![TOLAPTRINH#218 E2E Phần 2: Smart Reprint khi ký dở (TC4) & Hoàn tất đa cấp (TC3)](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-218/202612210649-469_comp2_tc4_smartreprint_vs_tc3_complete.png)
+
 ## [v.4.26.1221.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612210-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612210-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612210-NasDHSolutions.json)</sup></sup></sub>
 ﻿- ✨: In rút gọn lấy phạm vi chứng từ đang xem trên `FrmNoiTruPhieuLinh` và `FrmNoiTruPhieuTra`.
 - 🐛: Hiển thị đủ thuốc thang và chế phẩm YHCT. Tránh ghép nhầm bệnh nhân khi trùng số phiếu giữa khoa, kỳ kế toán hoặc loại xuất nhập.
