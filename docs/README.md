@@ -1,5 +1,21 @@
 
 
+## [v.4.26.1223.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612232-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612232-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612232-NasDHSolutions.json)</sup></sup></sub>
+﻿- ✨: Gộp toàn bộ các tờ `FrmCNSong` qua `XtraRPT.Option.AdditionalReports` (`MaPhieu = "{MaBA}_CNS"`) thành 01 tệp PDF nhiều trang.
+- 🐛: Khắc phục tình trạng `FrmCNSong` nhiều tờ trước đây tách `_CNS_T1`, `_CNS_T2` mở nhiều popup và thiếu gộp trang khi số hóa lên DH.HIS EMR.
+- ☑: [YEUCAU #1109](https://i.dh-his.com/hdhiswork/YEUCAU/issues/1109#issuecomment-67712 (hdhiswork/YEUCAU#1109))
+- 📗: Không thay đổi DDL/CSDL (`0-DDL`).
+- 📕: Khi nhấn `In` trên `FrmCNSong` có > 9 lần đo sinh hiệu, phần mềm mở `[Số hóa DH.HIS EMR]` 1 lần duy nhất hiển thị đủ `1 of N` trang kèm đường biểu đồ mạch/nhiệt độ và lưới `160/41`..`40/35` (che 100% PII). ![TC-04](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1109/202612230425-capture_treat-1109-fix3_1797999909876.png)
+- ✨: [PA 3] Đồng bộ `mayte_in` trên `FrmXuatVien` (`returnMaYT` và các mẫu in/PDF Giấy ra viện) từ sổ `current.cv3220_so_cap` qua `DH.PublicCLS.Cv3220SoCapHelper` khi bật `cv3220.sotudong = '1'`, thống nhất PDF ↔ UI ↔ XML CT03.
+- 🐛: Khắc phục lệch `MA_YTE` giữa Giấy ra viện in từ `Treatment` và XML CT03 gửi cổng BHXH.
+- ☑: [YEUCAU#1137](https://i.dh-his.com/hdhiswork/YEUCAU/issues/1137) | [Phân tích #755](https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/issues/755)
+- 📗: Dùng chung bảng `current.cv3220_so_counter`, `current.cv3220_so_cap` và tham số `cv3220.sotudong` (mặc định `'0'`).
+- 📕: Thực hiện theo mô tả [Cấp số tự động MA_YTE (CT03) và SO_SERI (CT07) CV3220](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/BHXH/Mo-ta-yeucau-1137-cv3220-so-seri-ma-yte-tu-dong.md) ([Local Relative](../../Mo-ta-he-thong/BHXH/Mo-ta-yeucau-1137-cv3220-so-seri-ma-yte-tu-dong.md))
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1137/debug-image-reports-frmcv3220-ct03-tat-bat-co.png)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1137/debug-image-reports-frmcv3220-ct07-tat-bat-co.png)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1137/debug-image-treatment-frmxuatvien-pdf-mayte.png)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1137/debug-image-updatestruc-frmappdrivefile-cap-nhat-cau-truc.png)
+
 ## [v.4.26.1223.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612231-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612231-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612231-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Gộp toàn bộ các tờ `FrmCNSong` qua `XtraRPT.Option.AdditionalReports` (`MaPhieu = "{MaBA}_CNS"`) thành 01 tệp PDF nhiều trang.
 - 🐛: Khắc phục tình trạng `FrmCNSong` nhiều tờ trước đây tách `_CNS_T1`, `_CNS_T2` mở nhiều popup và thiếu gộp trang khi số hóa lên DH.HIS EMR.
