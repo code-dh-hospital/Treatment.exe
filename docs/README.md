@@ -1,5 +1,12 @@
 
 
+## [v.4.26.1225.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612253-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612253-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612253-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [Item #258 — PR #810 + PR #811] Đóng gói bản build mới đồng bộ OTH.v.1.26.1225.0 và XtraRPT.v.3.26.1225.1 (bổ sung bộ công cụ Report Designer Zero-Script: nút dropdown Chèn mã QR 3 preset + cảnh báo mềm khi lưu và dropdown Chèn chữ ký / EMR 8 lệnh + Wizard 5 kiểu gán người ký + Auto-add Parameter Confirm + Validator 10 bẫy).
+- 🐛: Không thay đổi mã nguồn C# của EXE; cập nhật tham chiếu DLL mới nhất từ dhlibraries (OTH.dll, XtraRPT.dll).
+- ☑: Item #258 (PR #810 + PR #811)
+- 📗: Zero-DDL — không thay đổi CSDL.
+- 📕: Áp dụng tự động trên tất cả màn hình Trình thiết kế mẫu in (XtraDesign, XtraDesignV2, DesignForm, XtraPrint, ClsXtraReport Bar/Ribbon).
+
 ## [v.4.26.1225.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612252-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612252-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612252-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Tổng hợp bản phát hành `Treatment.exe` kèm `DH.ChuKySo.dll` (`v.24.26.1225.1`, commit `3a31e46`) lọc đúng `PHIEU_CHIDINH_CLS` trong `LaySigningTimeChiDinh`, parse chuẩn ISO-8601 có offset (`UTC Z -> UTC+7`) và log chẩn đoán 0% PII.
 - 🐛: Khắc phục lấy nhầm giờ ký của `PHIEU_DIENTIM` thay vì `PHIEU_CHIDINH_CLS` khi `/get-metadata` trả nhiều bản ghi; giữ fallback an toàn khi không có bản ghi khớp.
