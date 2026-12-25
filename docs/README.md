@@ -1,5 +1,12 @@
 
 
+## [v.4.26.1225.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612252-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612252-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612252-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Tổng hợp bản phát hành `Treatment.exe` kèm `DH.ChuKySo.dll` (`v.24.26.1225.1`, commit `3a31e46`) lọc đúng `PHIEU_CHIDINH_CLS` trong `LaySigningTimeChiDinh`, parse chuẩn ISO-8601 có offset (`UTC Z -> UTC+7`) và log chẩn đoán 0% PII.
+- 🐛: Khắc phục lấy nhầm giờ ký của `PHIEU_DIENTIM` thay vì `PHIEU_CHIDINH_CLS` khi `/get-metadata` trả nhiều bản ghi; giữ fallback an toàn khi không có bản ghi khớp.
+- ☑: Item #261 — https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/229 (PR #809)
+- 📗: Zero-DDL 100%.
+- 📕: Đã kiểm chứng PASS 100% (0% PII): loopback HTTP 5/5 PASS & E2E WinForms `Diagnose.exe` ca thật `DT01` (5/5 ảnh S3 HTTP 200 trong `DH.ChuKySo/docs/README.md`).
+
 ## [v.4.26.1225.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612251-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612251-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612251-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Tổng hợp bản phát hành `Treatment.exe` kèm `Utilities.dll` (`v.1.26.1225.3`, commit `36fee09`) bổ sung `ClsKhamCls.ApplyViewerHostOverride` cho `ReadHL7PACS_Savina`.
 - 🐛: Khắc phục nút `Xem KQ PACS` (`FrmCanLamSang.cs`) mở IP thay vì tên miền cấu hình trong `ha.server_link_viewer`; chỉ thay `scheme://host[:port]`, giữ nguyên 100% `Path`, `Query` (`/view-images-h` & `his_code=0`) và `Fragment`, bảo toàn hành vi cũ khi tham số trống/không hợp lệ.
