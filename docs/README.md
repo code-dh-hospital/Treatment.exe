@@ -1,5 +1,63 @@
 
 
+## [v.4.26.1225.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612251-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612251-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612251-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Tổng hợp bản phát hành `Treatment.exe` kèm `Utilities.dll` (`v.1.26.1225.3`, commit `36fee09`) bổ sung `ClsKhamCls.ApplyViewerHostOverride` cho `ReadHL7PACS_Savina`.
+- 🐛: Khắc phục nút `Xem KQ PACS` (`FrmCanLamSang.cs`) mở IP thay vì tên miền cấu hình trong `ha.server_link_viewer`; chỉ thay `scheme://host[:port]`, giữ nguyên 100% `Path`, `Query` (`/view-images-h` & `his_code=0`) và `Fragment`, bảo toàn hành vi cũ khi tham số trống/không hợp lệ.
+- ☑: Orca Item #258 (PKĐK Phương Nam `96148` — Savina PACS viewer host override)
+- 📗: Zero-DDL 100%, không thêm SQL mới.
+- 📕: Kiểm chứng 36/36 unit+loopback E2E PASS, 0 ảnh WinForms S3 (0% PII).
+## [4.26.1217.0] - 2026-12-17
+
+- ✨: Đồng bộ phát hành `Treatment.exe` tích hợp bộ DLL 0-DDL mới (`OTH`, `DH.ChuKySo`, `XtraRPT`, `DH.EMR`), truyền `module`/`version` vào `DHEmrContext`, áp dụng **Phương án A** trình ký tuần tự cho Giấy ra viện nội trú (`treat_giayrv_tt18` tại `FrmXuatVien.cs`) và tích hợp Nền tảng Nút In & Ký số Hợp nhất (`TOLAPTRINH#194`) lên `FrmXuatVien.btnIn` (`FunctionKey = "Treatment.FrmXuatVien"`).
+- 🐛: Bổ sung fallback `maBnEmr`/`maKbEmr`/`maBaEmr` từ `txtMaBN`/`strMaKB`/`txtMaBA` trong `FrmXuatVien.cs` trước khi truyền `option.MaBN`/`MaKB` và `DHEmrContext`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1108
+- 📗: Không thay đổi cấu trúc CSDL (Zero-DDL). Mô tả: [Mo-ta-yeucau-1108-1109-1110-chuan-hoa-trinh-ky-so-hoa-emr.md](../../Mo-ta-he-thong/EMR/Mo-ta-yeucau-1108-1109-1110-chuan-hoa-trinh-ky-so-hoa-emr.md)
+- 📕: Trên `Treatment.exe` (`yhct_ct_full`), mở Giấy ra viện nội trú (`treat_giayrv_tt18`) qua `FrmXuatVien` → `kyso_sohoa`: chạy đúng chế độ trình ký tuần tự PA A (`btnKyLan1=False`, `btnKyLan2=True`, `btnHuyKy1=True`, `btnHuyKy2=False`), và mở HSBA Nội trú (`xfrmHSBA` Phần I & Phần III) nhúng ký số 0-DDL, SQL Trace `xtrareports_emr` = 0.
+![YEUCAU #1108 TC-04 HSBA Nội trú](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1108/202612170757-258_composed_horizontal_1797494240028.png)
+![YEUCAU #1108 TC-05 Giấy ra viện Nội trú PA A](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1108/202612170757-255_debug-image-emr-1108-tc05-treatment-giayravien-pa-a.png)
+![YEUCAU #1108 TC-06B/C/D Tích hợp #194 trên Treatment, DH.EMR & Prescription](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1108/202612170903-263_composed_horizontal_1797498214427.png)
+
+## [4.26.1110.4] - 2026-11-10
+
+- ✨: Hồ sơ bệnh án nội trú YHCT (Phần I-III, Quá trình điều trị, Phiếu chăm sóc, Chức năng sống) cho phép thiết kế lại trang in, ký số và scan; Phiếu PHCN, PTTT, Phiếu khám vào viện, Trích biên bản hội chẩn, DD03, Lưu trữ HSBA.
+- 🐛: Khắc phục toàn bộ lỗi chữ ký scan / ký số trên Treatment theo yêu cầu #962 (T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17 đạt 100%).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/962 (báo cáo: https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/pulls/304)
+- 📗: Cập nhật DLL liên quan: DH.EMR, XtraRPT, OTH, DH.XML4750. Không thay đổi CSDL. Mô tả: [Mo-ta-yeucau-962-dot2-chu-ky-hsba-noitru-yhct-treatment.md](../../Mo-ta-he-thong/SO-HOA/Mo-ta-yeucau-962-dot2-chu-ky-hsba-noitru-yhct-treatment.md)
+- 📕: Kết quả kiểm thử thực tế trên CSDL tra_yhct_kyso_hsba_092026:
+  - T6: Nội trú Phần I - Ký số BGĐ, TK (mã 02, 070)
+    ![](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-962/debug-image-t6-noitru-phan1-kyso.png)
+  - T7: Nội trú Phần II - Scan bác sĩ làm bệnh án (mã 356)
+    ![](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-962/debug-image-t7-noitru-phan2-scan-bacsi.png)
+  - T8: Nội trú Phần III - Bác sĩ điều trị, Người giao HS, Người nhận HS (mã 00, 41)
+    ![](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-962/debug-image-t8-noitru-phan3-co-giao-nhan.png)
+    ![](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-962/debug-image-t8-noitru-phan3-chua-kiemsoat-hsba.png)
+  - T9: Phiếu điều trị - Scan bác sĩ theo từng dòng diễn biến (mã 356)
+    ![](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-962/debug-image-t9-noitru-phieudieutri-scan.png)
+  - T10: Phiếu chăm sóc - Scan điều dưỡng theo từng dòng chăm sóc (mã 27)
+    ![](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-962/debug-image-t10-noitru-phieuchamsoc-scan.png)
+  - T11: Chức năng sống - Scan điều dưỡng theo từng ngày đo (mã 27)
+    ![](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-962/debug-image-t11-noitru-chucnangsong-scan.png)
+  - T12: PHCN - Chữ ký người bệnh / thân nhân theo đợt điều trị (đúng makb)
+    ![](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-962/debug-image-t12-treatment-phcn-bnsign.png)
+  - T13: Phiếu PTTT Treatment - Scan người lập phiếu và người thực hiện chính trong ekip (mã 209, 287)
+    ![](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-962/debug-image-t13-treatment-phauthuat-scan.png)
+  - T14: Phiếu khám vào viện Treatment - Scan bác sĩ (mã 41)
+    ![](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-962/debug-image-t14-treatment-phieukhamvaovien-scan.png)
+  - T15: Trích biên bản hội chẩn - Scan chủ tọa và thư ký (mã 27, 27)
+    ![](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-962/debug-image-t15-treatment-hoichan-scan.png)
+  - T16: Sàng lọc dinh dưỡng DD03 - Scan bác sĩ và điều dưỡng (mã 00, 00)
+    ![](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-962/debug-image-t16-treatment-sangloc-dinhduong-scan.png)
+  - T17: Kiểm soát lưu trữ HSBA - Scan người giao và người nhận HS (mã 00, 41)
+    ![](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-962/debug-image-t17-treatment-luutru-hsba-scan.png)
+
+<div align="center">
+
+# Nhật ký thay đổi source code</div>
+
+<div align="center" style="font-size:xx-small">(✨: Tính năng, chức năng mới. 🐛: Chỉnh lỗi. ☑: Giải quyết công việc, issue. 📗: Nghiệp vụ, thao tác. 📕: Mô tả cơ sở dữ liệu) </div>
+
+#
+
 ## [v.4.26.1225.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612250-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612250-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612250-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Tích hợp kiểm soát thời gian lập toa thuốc Nội trú (`namvien = 1`) so với thời gian trả KQ CLS tại `Treatment/Forms/FrmRaToa.cs` (`btnLuu`) qua `OTH.Adapter.Common.KqClsToaThuocUiHelper.CheckTreatmentToaNoiTruAndConfirm`.
 - 🐛: Bảo toàn hành vi mặc định TẮT khi `canhbao.thoigiankqclsdentoathuoc.noitru` chưa bật (`'1'`).
