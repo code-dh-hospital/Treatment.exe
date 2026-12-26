@@ -1,5 +1,29 @@
 
 
+## [v.4.26.1227.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612270-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612270-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612270-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Mục đích:** Vá trọn bộ **6 lỗi** liên quan tới kết quả CĐHA/Nội soi và phiếu PTTT trên `Diagnose`: (1) `Hủy KQ` mất dòng trên danh sách chờ hủy, (2) khóa nút `Xem KQ` ngoài danh sách sau khi hủy phiếu PTTT, (3) `Prescription`/`Treatment` xóa lọt chỉ định CLS đã có kết quả, (4) in/ký số mẫu `06/BV-02` / `01/BV2` rơi về tài khoản `00`, (5) chặn `Chỉnh`/`Hủy` khi người lập phiếu lệch bác sĩ trực/người lưu KQ/ê kíp/Admin (**Mức B**), và (6) mất `Mã máy` (`phauthuat.mamay`) trên phiếu PTTT tự sinh.
+- **Phạm vi ảnh hưởng & an toàn:** Áp dụng cho `Diagnose`, `Prescription`, `Treatment`. Bảo toàn đầy đủ khóa phiếu `01/BV`, chặn người ngoài khoa không thuộc ê kíp/Admin, và giữ nguyên hành vi reset `dath = 0` đối với chỉ định `PT/TT` thuần (không có kết quả CĐHA/Nội soi).
+- **Cấu hình & tham số:** Không cần bật/tắt tham số mới.
+- **CSDL:** `Zero-DDL` (không yêu cầu chạy script SQL, tương thích PostgreSQL `9.4+`).
+- **Phiên bản phần mềm tương thích (PR #828 / `dfb0fccd2`):** `DH.DALCLS v3.26.1227.0`, `HosPre.DataAccess v1.26.1227.0`, `Utilities.Executable v1.26.1227.0`, `Diagnose v3.26.1227.0`, `Prescription v3.26.1227.0`, `Treatment v4.26.1227.0`.
+- **Tài liệu:** [Wiki hướng dẫn](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki).
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [Treatment | DH.DALCLS | Utilities.Executable] Phát hành `Treatment.exe v4.26.1227.0` triển khai `PA 1` (PR #828 / `dfb0fccd2`): cập nhật `KiemTraXoaCLS` trong `Forms/FrmCanLamSang.cs` bổ sung chặn `dalappttt <> 0`, `EXISTS (SELECT 1 FROM current.pskhamha ...)` và sửa guard `dathu == 0` an toàn kiểu dữ liệu kèm escape chuỗi null-safe.
+- 🐛: Chặn `Treatment` xóa lọt chỉ định CLS đã lập phiếu PTTT hoặc đã có kết quả CĐHA/Nội soi, và bảo đảm `PT/TT` thuần vẫn xóa được sau khi hủy phiếu PTTT.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/250
+- 📗: Zero-DDL — không thay đổi cấu trúc CSDL, tương thích PostgreSQL `9.4+`. Đã kiểm chứng `EXPLAIN (ANALYZE, BUFFERS)` dùng **Index Scan** (không `Seq Scan`) trên `pkpn_26122026_full` (`28.52 GB`), `pknp_26122026_full` (`39.03 GB`) và kế hoạch hợp lệ trên PG `9.4.26` (`an_thotnot_chuyenphong_25112025`).
+- 📕: Kiểm chứng E2E WinForms thật (`dh-his-bridge`, `eInvoiceMode=block`, `blockSigning=true`, `0% PII`, PR #828 / `dfb0fccd2`, review độc lập `0 P0 / 0 P1`, **3/3 ảnh S3 HTTP 200**):
+  1. ![Lỗi 1, 2, 3 — Hủy KQ, nút Kết quả, chặn xóa Prescription/Treatment](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-289/202612261604-292_item289_sheet1_loi1_loi2_loi3.png)
+  2. ![Lỗi 4, 6 — In/ký số 06/BV-02 chọn đúng 607 và hiện Mã máy](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-289/202612261604-293_item289_sheet2_loi4_loi6_preview.png)
+  3. ![Lỗi 5 Mức B — Phân quyền Chỉnh/Hủy và kiểm chứng 96152](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-289/202612261604-294_item289_sheet3_loi5_mucB_and_96152.png)
+
 ## [v.4.26.1225.4]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612254-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612254-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612254-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [LOI#1147 / PR #816] Đóng gói phát hành `Treatment.exe` tích hợp bản vá LOI#1147 (DH.ChuKySo v.24.26.1225.3 (9c8e488aa9), XtraRPT v.3.26.1225.2 (63f6814617), OTH.XForms v.1.26.1225.1 (86d2016571)). Không thay đổi mã nguồn C# của EXE.
 - 🐛: Khắc phục bảng kê chi phí BANT theo đợt (`BANGKE_CHIPHI_KCB`) bị đẩy sang `DA_TRINH_KY` thay vì ký gộp trực tiếp 2/2 (`QT10 → QT4`), lỗi `Hủy ký lần 1 & 2` thiếu `manv`/quyền khác ê kíp (mở khóa `mo_khoa=true` chỉ cho Phiếu 01 khi actor khác người ký), và lỗi nút `Hủy ký lần 2` kẹt tắt sau ký lại 2/2 (`3cee7792fe`).
