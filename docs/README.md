@@ -1,5 +1,33 @@
 
 
+## [v.4.26.1229.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612293-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612293-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612293-NasDHSolutions.json)</sup></sup></sub>
+### YEUCAU#1146 — Chức năng chọn lại Kế toán viện phí ký số trên bảng kê chi phí 01/KBCB (Hướng D · Zero-DDL)
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+- **Vị trí trên phần mềm (UI HIS):**
+  - `Treatment` → **Tổng kết chi phí / Tổng kết chi phí theo QĐ 697** (`xfrmTongKetCP`, `xfrmTongKetCP_697`): thanh đáy **Kế toán VP ký số** đặt ngoài `layoutControl1` (kế thừa tự động sang form QĐ 697) + nút **Chọn / Đổi kế toán VP** 1-click và mục menu dự phòng *Đổi kế toán viện phí ký số...* trên nút In (`btnPrint697 ▼` và menu legacy).
+  - **Cấu hình phiếu 01 theo QĐ6556** (`XFrmBK6556Option`): gắn hyperlink mở Wiki hướng dẫn ngay dưới tùy chọn Kế toán VP (bấm được cả chế độ Xem) và áp dụng nóng ngay khi bấm Lưu.
+- **Mặc định an toàn:** Tự động ẩn hoàn toàn (`0px`, `0` query DB) khi `V_SudungKeToanVienPhi != 1` (Mode `0` / Mode `2`) hoặc khi bật `SuDungEKipKySoTheoMay = true`. Tự đồng bộ liên EXE với `HospitalPrinter` / `Prescription` khi kích hoạt lại màn hình (`Activated`). Giữ nguyên khóa snapshot chứng từ đã ký số `PR #854` (`current.uuid_state.state = 1`).
+- **Yêu cầu CSDL & hiệu năng:** **`Zero-DDL 100%`** (tương thích PostgreSQL `9.4+`). `EXPLAIN ANALYZE` truy vấn chọn nhân viên đạt `0.414 ms` và chỉ chạy khi mở popup chọn/đổi; `0` query DB khi mở form, kích hoạt form (`Activated`) hay in bảng kê đã có cache.
+- **Hướng dẫn sử dụng (Wiki `dh-assets/dh-huong-dan`):** [Wiki hướng dẫn](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki/Printer-Chon-lai-ke-toan-vien-phi-ky-so-YEUCAU-1146) | [HTML offline](https://i.dh-his.com/dh-assets/dh-huong-dan/raw/branch/main/guides/printer/chon-lai-ke-toan-vien-phi-ky-so-yeucau-1146.html)
+- **Mô tả thay đổi hệ thống:** [Chọn lại Kế toán viện phí ký số trên bảng kê chi phí (YEUCAU#1146)](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Printer/Mo-ta-yeucau-1146-chon-lai-ke-toan-vien-phi-ky-so.md)
+- **Bảng phiên bản tương thích (DAG B4 — `YEUCAU#1146`):**
+  | Thứ tự DAG | Module | Vai trò |
+  | :---: | :--- | :--- |
+  | 1 | `OTH.Adapter.dll` | Tầng lõi atomic cache `KeToanVienPhi.json`, `KeToanChanged`, `OptionBK6556Changed` |
+  | 2 | `OTH.XForms.v.1.0.dll` | Hot-reload cấu hình & hyperlink Wiki trên `XFrmBK6556Option` |
+  | 3 | `OTH.XForms.dll` | Custom `XtraUserControl` `UcKeToanVienPhiBar` & vá `BKChiPhiKCB6556` |
+  | 4 | `HosPrinter.dll` / `DH.BaoCao.dll` | Tích hợp UI & vá lệch ngày / Ê kíp trên `Printer` và `Treatment` |
+  | 5 | `HospitalPrinter.exe`, `Prescription.exe`, `Treatment.exe` | Bộ cài phân hệ phát hành đồng bộ |
+---
+### Phần 2 — Chi tiết thay đổi
+- ✨: [Treatment | `YEUCAU#1146` · `PR #872`] Đóng gói phát hành đồng bộ `Treatment.exe` tích hợp chuỗi DLL (`OTH.Adapter`, `OTH.XForms.v.1.0`, `OTH.XForms`, `DH.BaoCao`): bổ sung thanh trạng thái **Kế toán VP ký số** (`UcKeToanVienPhiBar`) và mục menu *Đổi kế toán viện phí ký số...* trên `xfrmTongKetCP` / `xfrmTongKetCP_697`, đồng bộ nóng trong ngày và liên phân hệ `HospitalPrinter` / `Prescription`. Không sửa mã nguồn C# của EXE này.
+- 🐛: Đóng gói phát hành đồng bộ bản vá từ `DH.BaoCao.dll` & `OTH.XForms.dll`: vá Bẫy #2 (`nrv` → `dSystem.Date`) để không đọc nhầm cache ngày ra viện cũ; dùng cache `HisObj.OptionBK6556` thay vì query lại cấu hình; gán tường minh `eKeToanVienPhi` và reset `Footer.SIGN_KeToan` khi chuyển về Mode `0`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1146
+- 📗: Zero-DDL 100%, tương thích PostgreSQL `9.4+`. `EXPLAIN ANALYZE` trên `tra_yhct_kyso_hsba_092026` đạt `0.414 ms` (chỉ chạy khi mở popup chọn/đổi); `0` query DB khi mở form, focus form hay in bảng kê đã có cache. Mô tả: [Mo-ta-yeucau-1146-chon-lai-ke-toan-vien-phi-ky-so.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Printer/Mo-ta-yeucau-1146-chon-lai-ke-toan-vien-phi-ky-so.md) (Local: [Mo-ta-he-thong](../../Mo-ta-he-thong/Printer/Mo-ta-yeucau-1146-chon-lai-ke-toan-vien-phi-ky-so.md))
+- 📕: Build 6/6 dự án DAG `0` lỗi, review độc lập chỉ-đọc `PASS (0 P0, đã vá sạch 3/3 P1 + 3 P2)`, E2E MCP LIVE trên `tra_yhct_kyso_hsba_092026:5433` (`dh-his-bridge v3.31.4`, `eInvoiceMode=block`, `blockSigning=true`, `0% PII`, 2 ảnh ghép S3 `HTTP 200`):
+  - **Printer — Đối chiếu Trước/Sau & Hot-Reload Mode 0:** ![Printer Compare](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1146/202612290242-340_debug-image-printer-frminphieukcb-compare-yeucau1146.png)
+  - **Prescription (đồng bộ nóng 3 form), Treatment (QĐ 697) & XFrmBK6556Option Wiki Link:** ![Multi-module Sync & Wiki](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1146/202612290242-341_debug-image-multimodule-sync-wiki-yeucau1146.png)
+
 ## [v.4.26.1229.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612292-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612292-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612292-NasDHSolutions.json)</sup></sup></sub>
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (TOLAPTRINH#284 · PR #856)
 - **Màn hình:** Register → **Nhận bệnh** (Thêm / Chỉnh); Printer → **In phiếu KCB** (chuột phải lưới bệnh nhân → *Tra cứu lũy kế miễn cùng chi trả*, *Chỉnh thông tin*); Treatment → **Chỉnh đối tượng**, **Bảo hiểm 2**.
