@@ -1,5 +1,22 @@
 
 
+## [v.4.26.1230.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612301-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612301-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612301-NasDHSolutions.json)</sup></sup></sub>
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (TOLAPTRINH#283)
+- **Mục đích & màn hình:** `Treatment.exe` (tích hợp `DH.EMR` — `clsXtra.cs` + 5 form HSBA Nội trú, và `DH.BaoCao` — `xfrmTongKetCP.cs` QĐ 697) — phát hành đồng bộ chuẩn hóa luồng ký số theo nguyên tắc **3 tầng DH-EMR**.
+- **Mặc định bật/tắt:** Kích hoạt theo `cks.url` hiện hành; quy trình trình ký tuần tự do Tầng 3 (`EMR_KY_THEO_QUY_TRINH` trên `dh-chukyso-go`) quyết định.
+- **Yêu cầu CSDL / dịch vụ:** **Zero-DDL 100%** (PostgreSQL 9.4+). Tương thích `dh-chukyso-go v1.26.1228.1+`, `dh-emr-web-go` (`a134ab52ed`), `XtraRPT` (`PR #848`+), `DH.EMR` và `DH.BaoCao`.
+- **Hướng dẫn:** [Wiki dh-assets/dh-huong-dan](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki) · Đặc tả: [Mo-ta-chuan-hoa-ky-so-emr-3-tang-4-nhom-tolaptrinh-283.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Chu-ky-so/Mo-ta-chuan-hoa-ky-so-emr-3-tang-4-nhom-tolaptrinh-283.md)
+---
+### Phần 2 — Chi tiết thay đổi
+- ✨: [Treatment | TOLAPTRINH#283] Phát hành đồng bộ `Treatment.exe` kèm `DH.EMR` & `DH.BaoCao`: chuẩn hóa `MaNvTrinhKy = XtraRPT.Xtra.GetManvByTaikhoanlv(...)` theo tài khoản đăng nhập thật ở `DH.EMR/clsXtra.cs`, 5 form HSBA Nội trú và `DH.BaoCao/xForms/xfrmTongKetCP.cs`.
+- 🐛: Bỏ khóa cứng `NguoiKyTheoThuTu[1..3]` ở `DH.EMR`, sửa gán nhầm `TenNvTrinhKy` sang `HoTen` trên 4 form HSBA, và gỡ `ForceCheDoTrinhKyTuanTu = false` trong `DH.BaoCao/xForms/xfrmTongKetCP.cs`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/283
+- 📗: Zero-DDL 100%.
+- 📕: Đã kiểm chứng E2E trên `Treatment.exe` (`bvq12_697`) cho cả `DH.EMR` (`xfrmNOITRU_01HanhChanh_Chung` → `DA_TRINH_KY`) và `DH.BaoCao` (`xfrmTongKetCP_697` QĐ 697 → `FrmChonV1` → `FrmPrintPreviewWithDefault`), `0% PII`:
+  - ![E2E DH.EMR & HosReg.Code (0% PII)](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-283/202612300423-910_composed-283-emr-hosreg-v2.png)
+  - ![E2E DH.BaoCao xfrmTongKetCP_697 (0% PII)](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-283/202612300659-923_composed-283-v3-baocao-qd697.png)
+  - ![E2E dh-emr-web-go Case 3 (0% PII)](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-283/202612300609-911_dh_emr_web_go_case3_clean.png)
+
 ## [v.4.26.1230.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612300-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612300-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612300-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Kiểm chứng thực tế `CheDoVanHanh = 0` giữ nguyên giao diện cổ điển (`FrmKhamBenhNoiTru` 3 BN thật, `FrmCanLamSang` `GI257..GI267`) và `CheDoVanHanh = 1` vận hành Sơ đồ Light Medical UI (`H.2.139` ghép `2/2`, `H.2.137` badge Teal `⇄ Cho khoa [03] mượn` `_chkMaskPii=ON`), Tab 1 (`0` dòng ngầm trước Lưu, ghi `3` dòng `chidinhcls`), Tab 2 Hàng loạt, Tab 3 Đối soát Chủ nhật `27/12` bù 1-click, `xFrmRemoveMagiuong` dọn giường kẹt `1 -> 0`.
 - 🐛: Giữ nguyên phạm vi Khoa / `XML 130`, không chỉnh sửa `HosFees`; mặc định `CheDoVanHanh = 0` an toàn 100%.
