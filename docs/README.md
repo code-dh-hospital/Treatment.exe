@@ -1,5 +1,16 @@
 
 
+## [v.4.26.1230.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612300-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612300-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612300-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Kiểm chứng thực tế `CheDoVanHanh = 0` giữ nguyên giao diện cổ điển (`FrmKhamBenhNoiTru` 3 BN thật, `FrmCanLamSang` `GI257..GI267`) và `CheDoVanHanh = 1` vận hành Sơ đồ Light Medical UI (`H.2.139` ghép `2/2`, `H.2.137` badge Teal `⇄ Cho khoa [03] mượn` `_chkMaskPii=ON`), Tab 1 (`0` dòng ngầm trước Lưu, ghi `3` dòng `chidinhcls`), Tab 2 Hàng loạt, Tab 3 Đối soát Chủ nhật `27/12` bù 1-click, `xFrmRemoveMagiuong` dọn giường kẹt `1 -> 0`.
+- 🐛: Giữ nguyên phạm vi Khoa / `XML 130`, không chỉnh sửa `HosFees`; mặc định `CheDoVanHanh = 0` an toàn 100%.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/275
+- 📕: Tài liệu hướng dẫn bật/tắt Tab `Nội trú` (`Mo-ta-he-thong`): https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/NOITRU/Mo-ta-nghiem-thu-E2E-va-huong-dan-rollout-giuong-benh-v27-tolaptrinh-275.md
+  - ![KhamNoiTru Mode 0](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-275/202612291433-860_r2_e2e01_khamnoitru_hasdata.png)
+  - ![E2E-01 CLS XuatVien](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/bridge-debug/202612300029-880_composed_horizontal_1798590556255.png)
+  - ![E2E-13 18 MuonKhoa XuatVien](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/bridge-debug/202612300029-881_composed_horizontal_1798590557801.png)
+  - ![Khoa V2 Real Data](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-275/202612291433-868_compose_r2_e2e07_17_khoa_realdata.png)
+  - 🎬 Video E2E (`0% PII`, `150.3s`): https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-275/202612291433-866_video_agent-frmmain-sskh_1798554748438.mp4
+
 ## [v.4.26.1229.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612295-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612295-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612295-NasDHSolutions.json)</sup></sup></sub>
 ### LOI#1164 — Đồng bộ DLL `OTH.Entity` & `OTH.XForms` khắc phục mất chi phí 0đ trên Bảng kê 6556 / QĐ 697 khi tách trang (PA 1 · Zero-DDL)
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
