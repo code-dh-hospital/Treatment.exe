@@ -1,5 +1,50 @@
 
 
+## [v.4.26.1230.6]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612306-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612306-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612306-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Vị trí trên phần mềm (UI HIS):** `Prescription.exe` → **Bệnh án ngoại trú** (`FrmBenhAnNgoaiTru`) → **Chăm sóc ▼** → 2 phiếu PHCN:
+  - **PHCN-Phiếu khám và chỉ định phục hồi chức năng** (`BANT_PHCN_PHIEUKHAM` · `xfrmPHCN_PhieuKham`)
+  - **PHCN-Phiếu lượng giá hoạt động chức năng** (`BANT_PHCN_PHIEULUONGGIA` · `xfrmPHCN_PhieuLuongGiaHoatDong`)
+- **Phạm vi phát hành này (`Treatment v.4.26.1230.6`):** Đóng gói lại `Treatment.exe` (tham chiếu trực tiếp `DH.XML4750.dll`) đồng bộ thư viện `DH.XML4750.dll v.1.26.1230.0` (`PR #907` / `TOLAPTRINH#310`), giữ nguyên toàn bộ sửa lỗi trước đó (`PR #900`, `PR #901`, `PR #904`).
+- **Mục đích nghiệp vụ:**
+  1. **Nút `In ▼` (`SplitButton`) tách bạch, hết double-handler:** Hiển thị rõ mũi tên dropdown `▼` ngay trên nút `&In`, gỡ lỗi bấm `In` mở Print Preview không ký trước rồi mới bung menu; tách bạch 5 lệnh: **`In không ký`**, **`Trình ký DH EMR`**, **`Ký số DH EMR`**, **`Xem lại file đã ký`**, **`Hủy ký số DH EMR`**.
+  2. **Hủy ký số thật & xem lại đúng bản còn hiệu lực:** Thay hoàn toàn thông báo stub `XMsgBox.Info` bằng luồng hủy ký số DH-EMR thật (pre-check trạng thái, xác nhận qua `XMsgBox.Ques`, xử lý idempotent `SAI_TRANG_THAI` `4/5` & `KHONG_TIM_THAY`, đồng bộ `current.uuid_state.state = 5` & xóa `PrintSignCache`); mục `Xem lại file đã ký` dùng `LayPdfDaKyConHieuLuc` chặn mở nhầm bản `[ĐÃ HỦY KÝ]` / `[ĐÃ THU HỒI]` / `[TỪ CHỐI KÝ]`.
+  3. **An toàn nhân sự & dữ liệu cũ (`manv != taikhoan`):** Quy đổi bắt buộc qua `XtraRPT.Xtra.GetManvByTaikhoanlv` kể cả khi `txtMaNV` rỗng (tương thích 100% đơn vị `77154`), chặn an toàn khi `txtSTT` rỗng bằng `XMsgBox.Info`, gán dự phòng `cv.manv`.
+- **Yêu cầu CSDL & mẫu báo cáo:** **`Zero-DDL 100%`** (PostgreSQL `9.4+`, không thêm/sửa bảng/cột/index) · **`0%` sửa file `.repx`** (giữ nguyên 100% 2 mẫu `BANT_PHCN_PHIEUKHAM` & `BANT_PHCN_PHIEULUONGGIA` của `TOLAPTRINH#211`, marker tĩnh `<<SIGN>>`).
+- **Lưu ý triển khai DB `77154`:** Nếu DB khách hàng chưa có sẵn 2 dòng `BANT_PHCN_PHIEUKHAM` & `BANT_PHCN_PHIEULUONGGIA` trong `current.xtrareports`, Tổ Triển Khai cần **UPSERT** (`IF EXISTS UPDATE ELSE INSERT`) nguyên văn 2 mẫu `.repx` từ `04_cap_nhat_mau_kyso_tolaptrinh_211.sql` (`TOLAPTRINH#211`).
+- **Hành vi mặc định an toàn cho 3 nhóm khách hàng:**
+  - **Nhóm 1 — Chưa bật `cks.url`:** Giữ nguyên 100% nút `In` truyền thống (không bung menu, `0` lỗi).
+  - **Nhóm 2 — Đã bật `cks.url` và giữ nguyên 2 `.repx` của `TOLAPTRINH#211`:** Ký số, xem lại, hủy ký số thật và ký lại trơn tru, `0%` sửa `.repx`.
+  - **Nhóm 3 — Hồ sơ ở trạng thái `Kết thúc điều trị` (`pRaVien = true`):** Giữ nguyên khóa `Thêm`/`Chỉnh`/`Xóa`, vẫn xem/in/xem lại bản đã ký bình thường.
+- **Bảng phiên bản tương thích (DAG 3 repo — `TOLAPTRINH#310` · `PR #907`):**
+  | Tầng | Module | Phiên bản mới |
+  | :---: | :--- | :--- |
+  | DLL | `DH.XML4750.dll` | `1.26.1230.0` |
+  | EXE | `Prescription.exe` (`Prescription`) | `3.26.1230.6` |
+  | EXE | `Treatment.exe` (`Treatment`) | `4.26.1230.6` |
+- **Tài liệu hướng dẫn:** [Wiki hướng dẫn](https://i.dh-his.com/dh-assets/dh-huong-dan) · [Wiki Bình An](https://i.dh-his.com/hdhiswork/TRIENKHAI/wiki/BinhAn77154-Phien-ban-Phan-he)
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [TOLAPTRINH#310 | PR #907 | DH.XML4750] Bổ sung `PhcnDhEmrSignHelper` và `ResolveManvForDhEmr` trong `HOSOPL.cs` (giữ nguyên public overloads tương thích nhị phân cho `InBANT_PHCN_PHIEUKHAM` & `InBANT_PHCN_PHIEULUONGGIA`): sinh UUID v7 tất định 1-1 giữa Ký số / Xem lại / Hủy ký số; xem lại bản còn hiệu lực qua `DH.ChuKySo.CallAPI.LayPdfDaKyConHieuLuc` (`v24.26.1230.1`); hủy ký số thật qua `XtraRPT.Xtra.HuyKySoEmr` / `TryHuyKySoWithSmartFallback` (xác nhận `XMsgBox.Ques`, xử lý idempotent `SAI_TRANG_THAI` `4/5` & `KHONG_TIM_THAY`, đồng bộ `PrintSignStateRepository.MarkCancelledState` về `state = 5` & xóa `PrintSignCache`); đồng bộ trạng thái fallback ngay cả khi DB chưa bật `print_sign_unified_option`.
+- 🐛: [TOLAPTRINH#310 | PR #907 | DH.XML4750] Gỡ double-handler `btnInan.Click` trên `xfrmPHCN_PhieuKham.cs` & `xfrmPHCN_PhieuLuongGiaHoatDong.cs`; hiển thị `DropDownArrowStyle.SplitButton` sau `UnifiedPrintSignButtonHelper.Attach`; thay stub hủy ký `XMsgBox.Info` bằng hủy ký số thật; sửa `BuildDhEmrSignDictionary` & fallback `txtMaNV` rỗng dùng `XtraRPT.Xtra.GetManvByTaikhoanlv` (tương thích `77154` `manv != taikhoan`); thêm guard `txtSTT` rỗng, `GetSafeNgayLap()`, `cv.manv`, dọn `popupMenu`/`barManager` trong `Disposed`, và `EscapeHtml` hiển thị tiếng Việt có dấu sắc nét trong DevExpress `AllowHtmlString`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/310
+- 📗: Zero-DDL 100% — tương thích PostgreSQL `9.4+`, không thêm/sửa bảng, cột hay SQL nâng cấp; `0%` sửa file `.repx` (giữ nguyên 2 mẫu `TOLAPTRINH#211`, lưu ý DB `77154` UPSERT nguyên văn 2 mẫu nếu chưa tồn tại trong `current.xtrareports`).
+- 📕: E2E ký số thật & hủy ký số thật `15/15 PASS`, `0% PII`, `9/9` ảnh S3 `HTTP 200` (bucket `ohau27.08`), `outboundGuard` `blockedCount = 0` (`0` traffic CA/BHXH/HĐĐT prod):
+  - ![PHIEUKHAM SplitButton In](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-380/202612301009-1475_item380_01_phieukham_splitbtn.png)
+  - ![PHIEUKHAM In không ký Preview sạch](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-380/202612301011-1480_item380_02_phieukham_preview_clean.png)
+  - ![PHIEUKHAM Ký số thật](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-380/202612301013-1482_item380_03_phieukham_signed_pdf.png)
+  - ![PHIEUKHAM Xem lại file đã ký](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-380/202612301014-1483_item380_04_phieukham_view_signed.png)
+  - ![PHIEUKHAM Chặn xem bản đã hủy](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-380/202612301015-1484_item380_05_phieukham_block_cancelled_view.png)
+  - ![PHIEULUONGGIA SplitButton In](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-380/202612301018-1485_item380_06_phieuluonggia_splitbtn.png)
+  - ![PHIEULUONGGIA Ký số thật](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-380/202612301019-1487_item380_07_phieuluonggia_signed_pdf.png)
+  - ![PHIEULUONGGIA Xác nhận hủy ký thật](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-380/202612301020-1488_item380_08_phieuluonggia_cancel_confirm.png)
+  - ![PHIEULUONGGIA Hủy ký thật thành công](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-380/202612301020-1489_item380_09_phieuluonggia_cancel_ok.png)
+
 ## [v.4.26.1230.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612305-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612305-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612305-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [Treatment | `TOLAPTRINH#306` · `GIUONG-BENH-V2.7`] Phát hành `Treatment.exe` đồng bộ toàn bộ sửa lỗi `GIUONG-BENH-V2.7` (`OTH.Entity` `1.26.1230.2`, `OTH.Adapter` `1.26.1230.1`, `Treatment.DataAccess` `4.26.1230.0`, `Treatment.BusinessLogic` `4.26.1230.0`, `OTH.XForms` `1.26.1230.3`) kèm vá Review Round 2 (`I.1`–`I.6`).
 - 🐛: Khắc phục trọn bộ lỗi giường bệnh V2.7 (`P0-01`..`P0-11`, `P1-03`, `P1-05`, `P1-18`, `P1-25`, `P1-27`, `P1-31`) tại `FrmChiDinhTienGiuong`, `XFrmDoiSoatRaVienGiuong`, `FrmXuatVien`, `GiuongBenhV2Service`, `GiuongBenhV2Adapter`: clamp giờ ra viện sáng sớm `< 08:00` (`I.2`), bảo vệ dòng diễn biến `qtdieutri.signstatus = 2` (`I.3`), đóng `noitru_giuong_lichsu` khi chuyển khoa/xuất viện (`P0-05`), bỏ preselect `_t1Cls`, khóa ngày `CHOT_KHOA`, gỡ quyền `q.xem` (`P1-18`), và bảo toàn `AutoSplitMergedBedLines` (`I.1`/`I.4`).
