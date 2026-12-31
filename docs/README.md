@@ -1,5 +1,88 @@
 
 
+## [v.4.26.1231.8]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612318-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612318-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612318-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [Treatment | `TOLAPTRINH#306` · `#75384`] Cộng dồn và hiển thị `totalSkippedSigned` khi lưu hàng loạt trên Tab 2 & Tab 3 của `FrmChiDinhTienGiuong` (`P0-04 P2`), đồng thời ẩn `btnGiuongBenh.Visible = false` trên `FrmKhamBenhNoiTru` khi `CheDoVanHanh <= 0` (`UX-1`).
+- 🐛: Đảm bảo Mode 0 giữ nguyên 100% giao diện cũ tại Khoa (`btnGiuongBenh` ẩn hoàn toàn) và báo rõ số dòng bị bỏ qua do tờ điều trị đã ký số.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/306
+- 📗: Zero-DDL.
+- 📕: [Mo-ta-nghiem-thu-E2E-va-huong-dan-rollout-giuong-benh-v27-tolaptrinh-275.md](../../Mo-ta-he-thong/NOITRU/Mo-ta-nghiem-thu-E2E-va-huong-dan-rollout-giuong-benh-v27-tolaptrinh-275.md)
+## Treatment.v.4.26.1231.4
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+- **Vị trí trên phần mềm (UI HIS):**
+  - **Cung cấp thông tin nhập viện (`Prescription.exe` & `Treatment.exe` — `xfrm03_CungCapTTNV`):** Menu nút **`In ấn ▾`** (cấu hình đa mẫu in động) và nút **`BN ký tên ▾`** cạnh nút `Đóng`.
+  - **6 biểu mẫu cam kết đợt 1 (dùng chung nút `BN ký tên ▾`):**
+    1. `Giấy cam kết chấp thuận PT-TT-GMHS (01/BV2)` (`treat_giay_camket_pt`)
+    2. `Cam kết / Từ chối sử dụng dịch vụ HC09` (`HC09_CamKet_TuChoi_DichVu`)
+    3. `Giấy cam kết ra viện` (`GiayCamKet_RaVien`)
+    4. `Giấy cung cấp thông tin nhập viện` (`Thongtin_nhapvien` + các mẫu mở rộng)
+    5. `Giấy khám bệnh / chữa bệnh theo yêu cầu` (`GiayKhamBenh_TheoYeuCau`)
+    6. `Giấy đề nghị làm người đại diện` (`GiayDeNghi_LamNguoiDaiDien`)
+- **Tầng UI — Trước vs Sau:**
+  - **Menu `In ấn ▾` trên Cung cấp thông tin nhập viện (`YEUCAU#979`):**
+    - *Trước:* Bấm mũi tên `▾` không xổ popup (dùng `BarManager`/`DXPopupMenu` chưa khởi tạo); khi DB chỉ có 1 mẫu thì mất mục `Cấu hình / Thêm mẫu in...` (vòng lặp không mở được cấu hình); gán cứng kiểm quyền Admin theo `Treatment`; lỗi chính tả `"hướng BHYT"`.
+    - *Sau:* Dùng **`ContextMenuStrip`** chuẩn; **luôn hiển thị `Cấu hình / Thêm mẫu in...`** cho tài khoản quản trị (kể cả khi DB chỉ có 1 mẫu); nhãn nút lấy từ cột `diengiai` (rút gọn gọn gàng, hiển thị đầy đủ ở ToolTip); sửa chính tả `"hưởng BHYT"`; kiểm quyền Admin đúng theo phân hệ gọi (`PRESCRIPTION` / `TREATMENT`).
+  - **Nút `BN ký tên ▾` trên 6 form cam kết:**
+    - *Trước:* Bệnh nhân chỉ được hỏi ký khi bấm nút `In` sau khi đã lập/lưu phiếu; nếu bấm `In` lại vẫn bị hỏi ký lại; chưa có thao tác xóa chữ ký bệnh nhân an toàn ngay trên form.
+    - *Sau:*
+      - **Tự ẩn hoàn toàn** nếu mẫu `.repx` của đơn vị không có `<<BNSIGN>>` / `<<PATIENTSIGN>>` / `<<VTSIGN>>` (không làm thay đổi trải nghiệm các đơn vị chưa dùng ký bệnh nhân).
+      - **Cho phép bệnh nhân ký trước** ngay cả khi chưa lập/chưa lưu phiếu (`ht == null`) hoặc đang gõ dở (`Cập nhật`/`Lưu`), không làm mất nội dung đang nhập.
+      - Khi đã ký, nút chuyển xanh **`BN đã ký (dd/MM)`** (đầy đủ `dd/MM/yyyy HH:mm` và tên người ký ở ToolTip; tự căn độ rộng không cắt chữ) kèm menu: **`Xem chữ ký đã lưu`**, **`Ký lại`**, **`Xóa chữ ký bệnh nhân`**.
+      - **Xóa chữ ký bệnh nhân an toàn:** xác nhận 2 bước bắt buộc và **chặn cứng** khi hồ sơ đã được bác sĩ ký số hoặc đang trình ký DH-EMR (phải `Hủy ký số` / `Thu hồi trình ký` trước).
+      - Khi bấm **`In`** từ form có nút `BN ký tên`: nếu BN đã ký thì tự động chèn chữ ký + `<<BNNAME>>` / `<<BNTIME>>` / 3 parameter chuẩn mà **không hỏi lại**; nếu BN chưa ký thì vẫn hỏi mở màn hình ký như cũ.
+- **Cách bật / tắt & mặc định an toàn:**
+  - **`Zero-DDL 100%`** (tương thích PostgreSQL `9.4+`, không tạo/sửa bảng, cột hay index).
+  - **Không tự thêm `<<BNSIGN>>`** vào 5 mẫu `.Designer.cs` mặc định mới bổ sung 3 parameter ẩn (`pTenNguoiKyBenhNhan`, `pNgayKyBenhNhan`, `pNgayGioKyBenhNhan`, `Visible = false`).
+  - Chữ ký bệnh nhân chỉ lưu tại `_dinhkem.public.pschuky` và nhúng vào báo cáo/PDF trước bước ký số bác sĩ.
+- **Bảng phiên bản đồng bộ DAG (5 repo — `YEUCAU#979` / `PR #924`):**
+| Tầng DAG | Module | Phiên bản trước | Phiên bản mới |
+| :---: | :--- | :---: | :---: |
+| Wave 1 (DLL) | `XtraRPT.dll` | `3.26.1231.2` | `3.26.1231.3` |
+| Wave 2 (DLL) | `DH.XML4750.dll` | `1.26.1231.1` | `1.26.1231.2` |
+| Wave 3 (DLL) | `DH.BaoCao.dll` | `4.26.1230.0` | `4.26.1231.0` |
+| Wave 4 (EXE) | `Treatment.exe` | `4.26.1231.3` | `4.26.1231.4` |
+| Wave 4 (EXE) | `Prescription.exe` | `3.26.1231.3` | `3.26.1231.4` |
+- **Minh chứng kiểm thử thực địa (`0% PII`):**
+![Menu In ấn xổ ContextMenuStrip có Cấu hình / Thêm mẫu in trên Prescription](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-402/202612310316-810_capture_qa-rx-979_1798686957993.png)
+![Mở FrmCauHinhMauIn trực tiếp từ Prescription khi DB chỉ có 1 mẫu](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-402/202612310316-811_capture_qa-rx-979_1798686972936.png)
+![xfrm03_CungCapTTNV 2 mẫu song song — nút xanh BN đã ký (31/12) không cắt chữ](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-402/202612310403-834_capture_qa-rx-402-v2_1798689306626.png)
+![xfrm03_CungCapTTNV PrintPreview mở thẳng không hỏi lại — hiện rõ chữ ký xanh BN, tên và thời điểm ký](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-402/202612310403-836_capture_qa-rx-402-v2_1798689360337.png)
+![xfrm03_CungCapTTNV sau xóa 2 bước quay về BN ký tên](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-402/202612310403-839_capture_qa-rx-402-v2_1798689461931.png)
+![xfrm03_CungCapTTNV ký lại ngay trong cùng 1 phiên thành công](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-402/202612310403-840_capture_qa-rx-402-v2_1798689476957.png)
+![Giấy cam kết chấp thuận PT-TT-GMHS (01/BV2) — vẫn hỏi ký BN khi chưa bấm nút BN ký tên](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-402/202612310403-842_capture_qa-tx-402_1798689644857.png)
+![Giấy cam kết chấp thuận PT-TT-GMHS ký trước khi chưa lập phiếu — nút xanh BN đã ký (31/12) không cắt chữ](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-402/202612310403-843_capture_qa-tx-402_1798689721543.png)
+![Giấy cam kết chấp thuận PT-TT-GMHS PDF trước ký số — hiện rõ nét chữ ký xanh BN không hỏi lại](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-402/202612310403-845_capture_qa-tx-402_1798689797275.png)
+![Chặn cứng xóa chữ ký bệnh nhân khi bác sĩ đã ký số DH-EMR](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-402/202612310324-818_capture_qa-rx-402_1798687434177.png)
+- **Tài liệu mô tả hệ thống:** `Mo-ta-he-thong/SO-HOA/Mo-ta-yeucau-979-menu-in-dong-da-mau-cung-cap-thong-tin-nhap-vien.md`
+- **Tài liệu hướng dẫn (Wiki):** https://i.dh-his.com/dh-assets/dh-huong-dan
+### Phần 2 — Chi tiết thay đổi
+- **Khắc phục menu in động đa mẫu (`DH.BaoCao/xForms/xfrm03_CungCapTTNV.cs`, `.Designer.cs`):**
+  - Thay `BarManager`/`DXPopupMenu` bằng `ContextMenuStrip` chuẩn kèm `CleanupDynamicPrintControls()` khi `FormClosing` và `UnifiedPrintSignButtonHelper.Detach()` khi rebuild nút động.
+  - Luôn gắn mục `Cấu hình / Thêm mẫu in...` cho Admin kể cả khi `templates.Count == 1`.
+  - Bổ sung `ResolveCallerModule` phân biệt `PRESCRIPTION` vs `TREATMENT` (giữ nguyên constructor 4 tham số cũ, thêm overload 5 tham số).
+  - Nhãn nút lấy từ `current.xtrareports.diengiai` (rút gọn 30 ký tự khi 1 mẫu, 24 ký tự khi `>=2` mẫu, full ở ToolTip); sửa chính tả `"hướng BHYT"` → `"hưởng BHYT"`.
+  - Cân chỉnh chiều rộng chân form (`btnEdit` `90..115px`, `btnClose` `76..96px`) tránh chèn ép nút xanh `BN đã ký (dd/MM)`.
+- **Ký trước & xóa chữ ký bệnh nhân 2 bước (`XtraRPT`):**
+  - Thêm mới `XtraRPT/PatientSignBeforeHelper.cs` (quét slot cục bộ không đụng `static Xtra.htPara`, phát hiện `UNRESOLVED_DYNAMIC_BN_KEY`, kiểm tra trạng thái không kéo Base64 qua `pschuky_pkey`, `PromptPatientSignStandalone` truyền `rptIn = null` khi `ht == null`, `DeletePatientSignature` chặn cứng `current.uuid_state.state IN (1, 2)` + xác nhận 2 bước qua `XMsgBox.Ques`).
+  - Xác nhận `OTH.ClsPostgres.ConnPgSQL.conn_dinhkem` (`OTH/ClassPgSQL/ClsPostgres.cs:511-536`) tạo `new NpgsqlConnection` mới với `Pooling=false;` (không phải singleton), an toàn tuyệt đối với `using(...)` (đã E2E xóa → ký lại liên tiếp trong cùng 1 phiên: `0 ObjectDisposedException`).
+  - Thêm mới `XtraRPT/PatientSignButtonController.cs` (`FormatButtonCaption`, `ComputeRequiredButtonWidth` dùng `TextRenderer.MeasureText` + `CalcBestSize()`, cập nhật `MaxSize` trước `MinSize` trên `LayoutControl`, hoàn tác `_appliedGroupShift` trên `GroupBox`).
+  - Giữ nguyên 100% ABI reflection 6 tham số của `Xtra.CheckAndPromptPatientSign` (`OTH/ClsXtraRPT/ClsXtraRPTV2.cs:292`) và 3 tham số của `Xtra.ViewSignature`; thêm `Option.SkipPromptIfAlreadySigned` (mặc định `false`), `[ThreadStatic] PatientSignPrintContext`, `internal static bool TrySaveSignature`, và tích hợp `GetPatientSignStateDigest` vào `SmartReprint`.
+- **Gắn 6 form cam kết đợt 1 & 5 mẫu `.Designer.cs`:**
+  - 6 form: `xfrmGiayChapThuan_PhauThuat.cs` (`maKhamKy = !empty(strMaBA) ? strMaBA : strMaKB`, không gọi `NapThamSoInCamKet()` khi `ht == null`), `xfrmHC09_CamKet_TuChoi_SDDichVu.cs`, `xfrmGiayCamKet_XuatVien.cs`, `xfrm03_CungCapTTNV.cs`, `xfrmGiayKhamBenh_TheoYeuCau.cs`, `xfrmGiayDeNghi_NguoiDaiDien.cs`.
+  - 5 file `.Designer.cs` khai báo sẵn 3 parameter ẩn (`pTenNguoiKyBenhNhan`, `pNgayKyBenhNhan`, `pNgayGioKyBenhNhan`, `Visible = false`, không tự thêm `<<BNSIGN>>`): `xtraHC09_CamKet_TuChoi_DichVu`, `xtra28_GiayCamKet_RaVien`, `xtra02_GiayCungCap_TT_NhapVien`, `xtra05_GiayKhamBenh_ChuaBenh_YeuCau`, `xtra03_GiayDeNghi_LamNguoiDaiDien`.
+- **Kiểm thử & Rà soát SQL:**
+  - Release DAG build 5/5 PASS (0 lỗi); `Issue402.Item402.Tests`: 16/16 PASS; `Issue401.Item401.Tests`: 15/15 PASS.
+  - `EXPLAIN (ANALYZE, BUFFERS)`: `pschuky_pkey` (`0.027 ms`, không kéo Base64), `pk_uuid_state` (`0.042 ms`).
+  - Independent read-only review: PASS (0 P0, 0 P1).
+  - E2E live `Bridge v3.32.0 · Skill: Synced`: `xfrm03_CungCapTTNV` (1 mẫu & 2 mẫu) và `treat_giay_camket_pt` (01/BV2 PDF thật `XFrmPdfSignVerification`), `0% PII`, 9/9 ảnh S3 `HTTP 200`.
+- **Liên kết Issue:**
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/979
+- ✨: [Treatment | `TOLAPTRINH#306` · `#75065` & `#75090`] Hoàn thiện 11 mục rà soát bổ sung & UX (`P0-05`, `P0-09`, `P1-03`, `NEW-P1-02`, `P1-23`, 5 mục `P2`, `UX-1`, `UX-2`): luôn hiển thị nút `btnGiuongBenh` khi `CheDoVanHanh >= 1`, so sánh trực tiếp giới tính BN sắp xếp vào với BN đang nằm trên giường đích (`FrmSoDoGiuongKhoa`), và hiển thị số ngày đã bỏ qua do `signstatus = 2` trên `FrmChiDinhTienGiuong`.
+- 🐛: Đóng trọn bộ lỗi phát sinh sau review (`P0-05` lọc `ravien=0 AND xoa=0` chống BN ma, `P0-09` `FOR UPDATE` + `UPDATE xoa=1` kiểm `rowsAffected==1` trước `INSERT`, `NEW-P1-02` `qt.mabn/maba` + SARGable `ngaykcb`, `P0-03 P2` biên `00:00`, `P0-04 P2` fallback `badt_dhs.signs`, `P1-18 P2` `BTRIM`, `P1-31 P2` tách lùi `SL=3`).
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/306
+- 📗: Bổ sung 2 partial index `current.noitru_giuong_lichsu` (`P1-23`) và bảo vệ `proargnames` + `lock_timeout = '5s'` (`P0-02 P2`), kiểm chứng PG `9.4.26` & `11.5` `idempotent_clean`.
+- 📕: [Mo-ta-nghiem-thu-E2E-va-huong-dan-rollout-giuong-benh-v27-tolaptrinh-275.md](../../Mo-ta-he-thong/NOITRU/Mo-ta-nghiem-thu-E2E-va-huong-dan-rollout-giuong-benh-v27-tolaptrinh-275.md)
+- ![FrmKhamBenhNoiTru & FrmSoDoGiuongKhoa Round 3](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-306/202612310414-967_composed_horizontal_1798690453741.png)
+
 ## [v.4.26.1231.7]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612317-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612317-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612317-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Treatment (điều trị nội trú): phát hành cùng `DH.ChuKySo.dll` 24.26.1231.0 - khung chữ ký Viettel MySign trên phiếu hiện theo cấu hình của đơn vị: ảnh chữ ký nhân viên (bên trái, bên phải hoặc phía trên), người ký, chức danh, ngày ký, viền, dấu tích.
 - 🐛: Ký PDF 1 người bằng Viettel MySign không kèm metadata nay ghi đúng mã nhân viên của người ký.
