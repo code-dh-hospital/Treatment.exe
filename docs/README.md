@@ -1,5 +1,24 @@
 
 
+## [v.4.26.1231.7]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612317-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612317-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612317-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Treatment (điều trị nội trú): phát hành cùng `DH.ChuKySo.dll` 24.26.1231.0 - khung chữ ký Viettel MySign trên phiếu hiện theo cấu hình của đơn vị: ảnh chữ ký nhân viên (bên trái, bên phải hoặc phía trên), người ký, chức danh, ngày ký, viền, dấu tích.
+- 🐛: Ký PDF 1 người bằng Viettel MySign không kèm metadata nay ghi đúng mã nhân viên của người ký.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/316
+- 📗: Không thêm bảng, cột.
+- 📕: Cần `DH.ChuKySo.dll` 24.26.1231.0 và dịch vụ ký số Go 1.26.1231.2 trở lên. Cấu hình tại HospitalAdmin, chưa cấu hình thì khung ký giữ như cũ. Hướng dẫn: [Huong-dan-cau-hinh-khung-chu-ky-viettel-tolaptrinh-316.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Chu-ky-so/Huong-dan-cau-hinh-khung-chu-ky-viettel-tolaptrinh-316.md) ([Local Relative](../../Mo-ta-he-thong/Chu-ky-so/Huong-dan-cau-hinh-khung-chu-ky-viettel-tolaptrinh-316.md))
+  - ![Ô chữ ký mẫu theo 4 lựa chọn](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-316/debug-image-dhchukyso-khungkyviettel-o-chu-ky-mau.png)
+  - ![Chữ ký trên PDF - máy chủ Viettel giả lập](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-316/debug-image-dhchukysogo-khungkyviettel-pdf-da-ky.png)
+
+## [v.4.26.1231.6]()
+> Bản build lại, mã nguồn giống v.4.26.1231.5. Nhật ký TOLAPTRINH#315 dưới đây thuộc bản v.4.26.1231.5.
+
+---
+### Bổ sung ảnh PDF ký số DH-EMR THẬT trên `http://192.168.50.88:5441/kyso` (Item #401 / `e12009` — docs-only, KHÔNG bump version)
+- **Trạng thái E2E (`0% PII`, `dh-chukyso-go v1.26.1230.2`, `EMR_KY_THEO_QUY_TRINH=false`):** `96148 SA200` (2 cấp), `96148 DT01` (2 cấp), `96148 Đơn thuốc TT05` (`FrmRaToa`) **PASS** (dấu tích xanh EasyCA thật, không sandbox loopback); `96152 SA201` (`175; 317`) chưa có CTS trên `:5441`; các ca live `true` kiểm bằng **31/31 unit tests**.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/315
+- ![96148 SA200 và DT01 ký số DH-EMR thật trên 50.88:5441](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-315/202612310629-867_item401_real5088_96148_sa_dt_signed_v2.png)
+- ![96148 Đơn thuốc TT05 (FrmRaToa) và zoom dấu tích xanh cấp 2 SA200](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-315/202612310629-869_item401_real5088_96148_rx_and_zoom_v3.png)
+
 ## [v.4.26.1231.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612315-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612315-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612315-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Phát hành đồng bộ `Treatment.exe` tiêu thụ bộ DLL Chặng 4 (`OTH.Entity`, `OTH.Adapter`, `OTH.XForms`, `XtraRPT`, `DH.XML4750`, `DH.ReportCLS`) hỗ trợ xem & in bắt buộc phiếu PDF kết quả xét nghiệm đã ký số từ đối tác (LabConn) trên Web Go (`xem-xn.html`) qua SSO vé 1 lần 30s tại `FrmCanLamSang`, `FrmCanLamSang_Group_Tam`, `FrmLichSuBenh`; áp dụng thống nhất chính sách cấm in `ketquacls` (`camin=1` ẩn in/lưu, khóa `Ctrl+P`/`Ctrl+S` trên cả WebView2 lẫn `XFrmPdfViewer`).
 - ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/307
