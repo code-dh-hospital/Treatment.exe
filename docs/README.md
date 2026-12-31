@@ -1,5 +1,11 @@
 
 
+## [v.4.26.1231.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612315-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612315-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612315-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Phát hành đồng bộ `Treatment.exe` tiêu thụ bộ DLL Chặng 4 (`OTH.Entity`, `OTH.Adapter`, `OTH.XForms`, `XtraRPT`, `DH.XML4750`, `DH.ReportCLS`) hỗ trợ xem & in bắt buộc phiếu PDF kết quả xét nghiệm đã ký số từ đối tác (LabConn) trên Web Go (`xem-xn.html`) qua SSO vé 1 lần 30s tại `FrmCanLamSang`, `FrmCanLamSang_Group_Tam`, `FrmLichSuBenh`; áp dụng thống nhất chính sách cấm in `ketquacls` (`camin=1` ẩn in/lưu, khóa `Ctrl+P`/`Ctrl+S` trên cả WebView2 lẫn `XFrmPdfViewer`).
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/307
+- 📗: Zero-DDL 100% (tương thích PostgreSQL 9.4+). Cần cấu hình tham số `current.system` `emr.web.url` trỏ tới dịch vụ `dh-emr-web-go` (`>= a355765`) và `dh-chukyso-go` (`>= 857dfe8`). Không sửa API đối tác LabConn.
+- 📕: Đã kiểm chứng E2E WebView2 bình thường, `camin=1` (cấm in), lịch sử đã hủy/thay và `XFrmPdfViewer` in nhiều phiếu gộp (0% PII).
+
 ## [v.4.26.1231.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612310-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612310-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FTreatmentexe%2F42612310-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (Item #391 · PA 1 · PR #915)
